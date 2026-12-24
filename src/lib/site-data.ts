@@ -7,12 +7,14 @@ export const CONTRIBUTING =
   "https://github.com/simple-icons/simple-icons/blob/develop/CONTRIBUTING.md";
 export const SLUGS_DOC =
   "https://github.com/simple-icons/simple-icons/blob/master/slugs.md";
+export const STANDARD_HOME = "https://standard.simpleicons.org/";
 
 export type NavItem = { label: string; href: string; external?: boolean };
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "CDN 用法", href: "#cdn" },
   { label: "安装接入", href: "#install" },
+  { label: "格式规范", href: "#standard" },
   { label: "工具扩展", href: "#extensions" },
   { label: "语言生态", href: "#libraries" },
   { label: "参与贡献", href: "#contribute" },
@@ -70,7 +72,7 @@ export const MOSAIC_SLUGS = [
 export const STATS = [
   { value: "3400+", label: "品牌 SVG 图标", note: "每周随新版本增加" },
   { value: "24", label: "单图标画布尺寸", note: "24 × 24 网格，统一视觉重量" },
-  { value: "18", label: "官方收录的语言库", note: "覆盖前端、服务端与文档工具" },
+  { value: "19", label: "官方收录的语言库", note: "覆盖前端、服务端与文档工具" },
 ];
 
 export const DISCLAIMER_TEXT =
@@ -207,6 +209,39 @@ echo file_get_contents('path/to/package/icons/simpleicons.svg');
     footNote: "官网同时提供搜索与颜色预览，适合临时取用少量图标。",
   },
 ];
+
+export type StandardBlock = {
+  headline: string;
+  body: string;
+  links: { label: string; href: string }[];
+  sample: CodeSample;
+  footNote: string;
+};
+
+export const STANDARD: StandardBlock = {
+  headline: "把自己的图标换成同一种格式",
+  body:
+    "Simple Icons Standard 是一套规范与工具链，把任意 SVG 转换成与本站一致的 24 × 24 单路径画布，这样自有图标和收录图标可以用同一个组件渲染。",
+  links: [
+    { label: "规范与说明", href: STANDARD_HOME },
+    { label: "在线体验", href: "https://standard.simpleicons.org/playground/" },
+    { label: "CLI 与构建接入", href: "https://standard.simpleicons.org/integration/" },
+  ],
+  sample: {
+    label: "vite",
+    lang: "js",
+    code: `// 转换为单路径的 SVG 字符串
+import svg from "./camera.svg?singlepath";
+
+// 只取路径数据，等价于 siSimpleicons.path
+import path from "./camera.svg?singlepath&path";
+
+// 拆成按区域划分的路径数组，可分别改色或做动画
+import areas from "./camera.svg?singlepath&areas";`,
+  },
+  footNote:
+    "先按文档启用对应的构建集成，再给 SVG 导入加参数即可完成转换，原文件不会被改写。areas 会按阅读顺序自动排序，环形图标则按顺时针排列。",
+};
 
 export type Extension = {
   name: string;
@@ -405,6 +440,14 @@ export const LIBRARIES: Library[] = [
     group: "backend",
   },
   {
+    name: "Django 包",
+    slug: "django",
+    url: "https://github.com/M4p4/django-simple-icons",
+    author: "M4p4",
+    authorUrl: "https://github.com/M4p4",
+    group: "backend",
+  },
+  {
     name: "Go 包",
     slug: "go",
     url: "https://pkg.go.dev/github.com/dimmerz92/go-icons",
@@ -526,6 +569,7 @@ export const FOOTER = {
       links: [
         { label: "工具扩展", href: "#extensions" },
         { label: "语言与框架库", href: "#libraries" },
+        { label: "Simple Icons Standard", href: STANDARD_HOME },
         { label: "图标 slug 列表", href: SLUGS_DOC },
       ],
     },
@@ -542,5 +586,5 @@ export const FOOTER = {
       links: [{ label: "法律声明", href: DISCLAIMER }],
     },
   ],
-  copyright: "Simple Icons 中文指南为非官方的中文说明站点，图标商标权归各自品牌所有。",
+  copyright: "本站为非官方的 Simple Icons 说明站点，图标商标权归各自品牌所有。",
 };

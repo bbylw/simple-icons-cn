@@ -4,6 +4,7 @@ import { Hero } from "./components/hero";
 import { StatsStrip } from "./components/stats-strip";
 import { CdnSection } from "./components/cdn-section";
 import { InstallSection } from "./components/install-section";
+import { StandardSection } from "./components/standard-section";
 import { ExtensionsSection } from "./components/extensions-section";
 import { LibrariesSection } from "./components/libraries-section";
 import { ContributeSection } from "./components/contribute-section";
@@ -24,6 +25,7 @@ export default function App() {
         <StatsStrip />
         <CdnSection />
         <InstallSection />
+        <StandardSection />
         <ExtensionsSection />
         <LibrariesSection />
         <ContributeSection />

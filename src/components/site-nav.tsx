@@ -7,7 +7,7 @@ import { REPO, NAV_ITEMS } from "../lib/site-data";
 import { useTheme } from "../lib/theme";
 
 /** 参与滚动高亮的区块，顶部区域（hero + 统计带）不点亮任何导航项 */
-const SECTION_IDS = ["top", "cdn", "install", "extensions", "libraries", "contribute"];
+const SECTION_IDS = ["top", "cdn", "install", "standard", "extensions", "libraries", "contribute"];
 
 export function SiteNav() {
   const { theme, toggle } = useTheme();
@@ -50,10 +50,7 @@ export function SiteNav() {
       <div className="shell flex h-16 items-center justify-between gap-6">
         <a href="#top" className="flex shrink-0 items-center gap-2.5">
           <BrandIcon slug="simpleicons" size={24} brand />
-          <span className="text-[15px] font-semibold tracking-tight">
-            Simple Icons
-            <span className="ml-1.5 font-normal text-muted">中文指南</span>
-          </span>
+          <span className="text-[15px] font-semibold tracking-tight">Simple Icons</span>
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="主导航">
