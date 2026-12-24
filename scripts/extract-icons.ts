@@ -1,7 +1,7 @@
 /**
  * 从 simple-icons 数据包中挑出本站用到的图标，生成 src/lib/icons.generated.ts。
  * 这样运行期不必打包全部 3400 个图标，也没有外部图片请求。
- * 用法：bun run icons
+ * 用法：pnpm icons（Node 26 原生运行 TypeScript，无需额外加载器）
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
